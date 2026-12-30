@@ -1,13 +1,13 @@
 {
   "name": "feather-launcher",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Feather-inspired Minecraft launcher",
   "main": "main.js",
   "scripts": {
     "start": "npm run build:obfuscated && electron dist",
     "start:dev": "electron .",
     "build:obfuscated": "node build-obfuscated.js",
-    "build:windows": "npm run build:obfuscated && electron-builder --win nsis portable --x64"
+    "build:windows": "npm run build:obfuscated && electron-builder --win nsis portable --x64 --publish never"
   },
   "devDependencies": {
     "electron": "^45.8.3",

@@ -2,6 +2,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const JavaScriptObfuscator = require('javascript-obfuscator');
 
+const packageMetadata = require(path.join(__dirname, 'package.json'));
 const outputDirectory = path.join(__dirname, 'dist');
 const sourceFiles = ['main.js', 'preload.js', 'renderer.js'];
 
@@ -29,7 +30,7 @@ for (const fileName of ['index.html', 'styles.css']) {
 
 fs.writeFileSync(
   path.join(outputDirectory, 'package.json'),
-  JSON.stringify({ name: 'feather-launcher-build', version: '1.0.0', main: 'main.js' }, null, 2)
+  JSON.stringify({ name: packageMetadata.name, version: packageMetadata.version, main: 'main.js' }, null, 2)
 );
 
 console.log(`Obfuscated launcher written to ${outputDirectory}`);
