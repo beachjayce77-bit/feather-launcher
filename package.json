@@ -4,9 +4,37 @@
   "description": "Feather-inspired Minecraft launcher",
   "main": "main.js",
   "scripts": {
-    "start": "electron ."
+    "start": "npm run build:obfuscated && electron dist",
+    "start:dev": "electron .",
+    "build:obfuscated": "node build-obfuscated.js",
+    "build:windows": "npm run build:obfuscated && electron-builder --win nsis portable --x64"
   },
   "devDependencies": {
-    "electron": "^30.0.0"
+    "electron": "^45.8.3",
+    "electron-builder": "26.18.0",
+    "javascript-obfuscator": "5.9.1"
+  },
+  "build": {
+    "appId": "com.feather.launcher",
+    "productName": "Feather Launcher",
+    "directories": {
+      "app": "dist",
+      "output": "release"
+    },
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ]
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false
+    }
+  },
+  "overrides": {
+    "minimatch": "11.0.31",
+    "semver": "7.8.6",
+    "tar": "8.2.3"
   }
 }

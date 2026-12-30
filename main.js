@@ -4,12 +4,12 @@ const { spawn } = require('child_process');
 
 function createWindow() {
   const win = new BrowserWindow({
-    width: 1100,
-    height: 720,
-    minWidth: 980,
-    minHeight: 620,
+    width: 1180,
+    height: 800,
+    minWidth: 840,
+    minHeight: 660,
     frame: false,
-    backgroundColor: '#0d0f14',
+    backgroundColor: '#11130f',
     webPreferences: {
       preload: path.join(__dirname, 'preload.js'),
       contextIsolation: true,
@@ -19,6 +19,14 @@ function createWindow() {
 
   win.loadFile('index.html');
 }
+
+ipcMain.on('window:minimize', (event) => {
+  BrowserWindow.fromWebContents(event.sender)?.minimize();
+});
+
+ipcMain.on('window:close', (event) => {
+  BrowserWindow.fromWebContents(event.sender)?.close();
+});
 
 app.whenReady().then(() => {
   createWindow();
@@ -33,6 +41,10 @@ app.on('window-all-closed', () => {
 });
 
 ipcMain.handle('launch-game', async (event, config) => {
+  if (!config || typeof config !== 'object') {
+    throw new Error('Launch settings are missing.');
+  }
+
   const {
     javaPath = 'java',
     gameDir = '',
@@ -43,11 +55,14 @@ ipcMain.handle('launch-game', async (event, config) => {
     jarPath = ''
   } = config;
 
-  if (!gameDir) {
+  if (typeof gameDir !== 'string' || !gameDir.trim()) {
     throw new Error('Game directory is required.');
   }
 
-  const minecraftJar = jarPath || path.join(gameDir, 'versions', version, `${version}.jar`);
+  const resolvedGameDir = path.resolve(gameDir.trim());
+  const minecraftJar = jarPath
+    ? path.resolve(resolvedGameDir, jarPath)
+    : path.join(resolvedGameDir, 'versions', version, `${version}.jar`);
 
   const args = [
     `-Xmx${maxMemory}`,
@@ -58,10 +73,16 @@ ipcMain.handle('launch-game', async (event, config) => {
     'net.minecraft.client.main.Main'
   ];
 
-  const child = spawn(javaPath, args, {
-    cwd: gameDir,
+  const child = spawn(javaPath || 'java', args, {
+    cwd: resolvedGameDir,
     stdio: 'inherit',
-    shell: false
+    shell: false,
+    windowsHide: true
+  });
+
+  await new Promise((resolve, reject) => {
+    child.once('spawn', resolve);
+    child.once('error', reject);
   });
 
   return {

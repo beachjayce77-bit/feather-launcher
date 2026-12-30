@@ -1,117 +1,185 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#11130f" />
     <title>Feather Launcher</title>
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
     <div class="window">
-      <div class="titlebar">
+      <header class="titlebar">
         <div class="branding">
-          <div class="brand-mark">F</div>
-          <span>Feather</span>
+          <div class="brand-mark" aria-hidden="true">F</div>
+          <span>FEATHER</span>
+          <span class="brand-divider" aria-hidden="true"></span>
+          <span class="brand-caption">GAME LAUNCHER</span>
         </div>
-
         <div class="title-controls">
-          <button class="mini-btn" id="minimize">—</button>
-          <button class="mini-btn" id="close">✕</button>
+          <button class="window-btn" id="minimize" type="button" aria-label="Minimize window">
+            <span class="minimize-icon" aria-hidden="true"></span>
+          </button>
+          <button class="window-btn close-btn" id="close" type="button" aria-label="Close window">
+            <span aria-hidden="true">&times;</span>
+          </button>
         </div>
-      </div>
+      </header>
 
       <div class="launcher-shell">
         <aside class="sidebar">
-          <div class="nav-section">
-            <div class="nav-item active">Home</div>
-            <div class="nav-item">Installations</div>
-            <div class="nav-item">Settings</div>
-            <div class="nav-item">Mods</div>
-          </div>
-
-          <div class="profile-card">
-            <div class="avatar"></div>
-            <div class="profile-info">
-              <h3>PlayerOne</h3>
-              <span>Premium</span>
+          <div class="sidebar-brand">
+            <span class="sidebar-eyebrow">YOUR LIBRARY</span>
+            <div class="library-item" aria-current="page">
+              <span class="library-glyph" aria-hidden="true">F</span>
+              <span>Java Edition</span>
+              <span class="online-dot" aria-label="Local profile"></span>
             </div>
           </div>
 
-          <div class="status-box">
-            <div class="status-row">
-              <span>Java</span>
-              <strong>Detected</strong>
+          <div class="sidebar-bottom">
+            <div class="account-card">
+              <div class="account-avatar" aria-hidden="true">P</div>
+              <div class="account-copy">
+                <span class="account-name">Local profile</span>
+                <span class="account-state">Offline mode</span>
+              </div>
+              <span class="account-menu" aria-hidden="true">•••</span>
             </div>
-            <div class="status-row">
-              <span>Version</span>
-              <strong>1.20.1</strong>
-            </div>
-            <div class="status-row">
-              <span>RAM</span>
-              <strong>2 GB</strong>
+            <div class="sidebar-footnote">
+              <span class="footnote-mark" aria-hidden="true">i</span>
+              Authentication is not connected
             </div>
           </div>
         </aside>
 
         <main class="content">
-          <div class="hero">
-            <div class="hero-text">
-              <p class="tiny-label">Minecraft Launcher</p>
-              <h1>Ready to play</h1>
+          <div class="content-inner">
+            <div class="page-heading">
+              <div>
+                <p class="eyebrow">MINECRAFT / JAVA EDITION</p>
+                <h1>Play</h1>
+              </div>
+              <div class="build-tag"><span></span> LOCAL SETUP</div>
             </div>
 
-            <button id="launchBtn" class="launch-btn">Launch</button>
-          </div>
+            <section class="hero" aria-labelledby="hero-title">
+              <div class="hero-copy">
+                <div class="hero-kicker"><span></span> YOUR WORLD, YOUR WAY</div>
+                <h2 id="hero-title">A little more<br />room to roam.</h2>
+                <p>Choose your game version, check your setup, and jump in.</p>
+                <div class="hero-actions">
+                  <button id="launchBtn" class="launch-btn" type="button">
+                    <span class="play-icon" aria-hidden="true"></span>
+                    <span>Launch game</span>
+                    <span class="launch-arrow" aria-hidden="true">&rarr;</span>
+                  </button>
+                  <span id="launchStatus" class="launch-status" role="status" aria-live="polite">
+                    Ready when you are
+                  </span>
+                </div>
+              </div>
+              <div class="hero-art" aria-hidden="true">
+                <div class="sun"></div>
+                <div class="mountain mountain-back"></div>
+                <div class="mountain mountain-front"></div>
+                <div class="pixel-block block-one"></div>
+                <div class="pixel-block block-two"></div>
+                <div class="pixel-block block-three"></div>
+                <span class="art-caption">EXPLORE / BUILD / REPEAT</span>
+              </div>
+              <div class="hero-index" aria-hidden="true">01</div>
+            </section>
 
-          <section class="panel">
-            <div class="panel-header">
-              <h2>Play</h2>
-              <span class="pill">Latest profile</span>
-            </div>
-
-            <div class="profile-row">
-              <div class="profile-meta">
-                <div class="profile-icon"></div>
+            <section class="profile-panel" aria-labelledby="profile-title">
+              <div class="section-title">
                 <div>
-                  <h3>Default</h3>
-                  <p>1.20.1 • OptiFine-ready</p>
+                  <p class="eyebrow">CURRENT CONFIGURATION</p>
+                  <h2 id="profile-title">Launch profile</h2>
+                </div>
+                <span class="profile-badge"><span></span> DEFAULT</span>
+              </div>
+              <div class="profile-row">
+                <div class="profile-summary">
+                  <div class="profile-emblem" aria-hidden="true">
+                    <span></span><span></span><span></span><span></span>
+                  </div>
+                  <div>
+                    <h3>Default</h3>
+                    <p>Local Java configuration</p>
+                  </div>
+                </div>
+                <div class="version-field">
+                  <label for="versionSelect">Game version</label>
+                  <select id="versionSelect">
+                    <option>1.20.1</option>
+                    <option>1.19.4</option>
+                    <option>1.18.2</option>
+                    <option>1.8.9</option>
+                  </select>
+                </div>
+              </div>
+            </section>
+
+            <div class="settings-heading">
+              <div>
+                <p class="eyebrow">FINE-TUNE YOUR SESSION</p>
+                <h2>Launch settings</h2>
+              </div>
+              <span class="settings-note">Changes apply to your next launch</span>
+            </div>
+
+            <section class="settings-grid" aria-label="Launch settings">
+              <div class="settings-card">
+                <div class="card-heading">
+                  <div class="card-icon java-icon" aria-hidden="true">J</div>
+                  <div>
+                    <h3>Java runtime</h3>
+                    <p>Runtime and memory allocation</p>
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="javaPath">Java executable</label>
+                  <input id="javaPath" type="text" value="java" autocomplete="off" spellcheck="false" />
+                </div>
+                <div class="memory-fields">
+                  <div class="field">
+                    <label for="minMemory">Minimum RAM</label>
+                    <input id="minMemory" type="text" value="1G" autocomplete="off" />
+                  </div>
+                  <div class="field">
+                    <label for="maxMemory">Maximum RAM</label>
+                    <input id="maxMemory" type="text" value="2G" autocomplete="off" />
+                  </div>
                 </div>
               </div>
 
-              <div class="version-box">
-                <label>Version</label>
-                <select id="versionSelect">
-                  <option>1.20.1</option>
-                  <option>1.19.4</option>
-                  <option>1.18.2</option>
-                  <option>1.8.9</option>
-                </select>
+              <div class="settings-card">
+                <div class="card-heading">
+                  <div class="card-icon folder-icon" aria-hidden="true">
+                    <span></span>
+                  </div>
+                  <div>
+                    <h3>Game files</h3>
+                    <p>Where your installation lives</p>
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="gameDir">Game directory</label>
+                  <input id="gameDir" type="text" placeholder="Select your .minecraft folder" autocomplete="off" spellcheck="false" />
+                </div>
+                <div class="field">
+                  <label for="jarPath">Custom game JAR <span>OPTIONAL</span></label>
+                  <input id="jarPath" type="text" placeholder="Use the selected version's JAR" autocomplete="off" spellcheck="false" />
+                </div>
               </div>
-            </div>
-          </section>
+            </section>
 
-          <section class="grid">
-            <div class="card">
-              <h3>Java Settings</h3>
-              <label>Java path</label>
-              <input id="javaPath" type="text" value="java" />
-
-              <label>Min memory</label>
-              <input id="minMemory" type="text" value="1G" />
-
-              <label>Max memory</label>
-              <input id="maxMemory" type="text" value="2G" />
-            </div>
-
-            <div class="card">
-              <h3>Game Directory</h3>
-              <label>Directory</label>
-              <input id="gameDir" type="text" value="C:/Minecraft" />
-
-              <label>Jar Location</label>
-              <input id="jarPath" type="text" value="" placeholder="Optional custom jar path" />
-            </div>
-          </section>
+            <footer class="content-footer">
+              <span><span class="footer-dot"></span> Settings are stored for this session</span>
+              <span>FEATHER LAUNCHER <span class="footer-separator">/</span> 1.0</span>
+            </footer>
+          </div>
         </main>
       </div>
     </div>

@@ -5,14 +5,16 @@ const maxMemory = document.getElementById('maxMemory');
 const gameDir = document.getElementById('gameDir');
 const jarPath = document.getElementById('jarPath');
 const launchBtn = document.getElementById('launchBtn');
+const launchStatus = document.getElementById('launchStatus');
 const closeBtn = document.getElementById('close');
 const minimizeBtn = document.getElementById('minimize');
 
 launchBtn.addEventListener('click', async () => {
-  try {
-    launchBtn.disabled = true;
-    launchBtn.textContent = 'Launching...';
+  launchBtn.disabled = true;
+  launchStatus.className = 'launch-status';
+  launchStatus.textContent = 'Starting Minecraft...';
 
+  try {
     const result = await window.launcher.launch({
       javaPath: javaPath.value,
       minMemory: minMemory.value,
@@ -23,20 +25,25 @@ launchBtn.addEventListener('click', async () => {
       profileName: 'Default'
     });
 
-    console.log('Launched:', result);
+    launchStatus.classList.add('is-success');
+    launchStatus.textContent = `Process started (PID ${result.pid})`;
   } catch (error) {
-    console.error(error);
-    alert('Launch failed: ' + error.message);
+    launchStatus.classList.add('is-error');
+    launchStatus.textContent = error.message || 'Could not start Minecraft.';
   } finally {
     launchBtn.disabled = false;
-    launchBtn.textContent = 'Launch';
   }
 });
 
 closeBtn.addEventListener('click', () => {
-  window.close();
+  window.launcher.closeWindow();
 });
 
 minimizeBtn.addEventListener('click', () => {
-  window.blur();
+  window.launcher.minimizeWindow();
+});
+
+versionSelect.addEventListener('change', () => {
+  launchStatus.className = 'launch-status';
+  launchStatus.textContent = 'Ready when you are';
 });
